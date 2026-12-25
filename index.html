@@ -140,7 +140,7 @@
             <span>🔄</span>
           </div>
           <div class="kpi-value text-warning mt-1" id="kpi-recapturas">—</div>
-          <small class="kpi-sub">Controles previos</small>
+          <small class="kpi-sub" id="kpi-sub-recapturas">Controles previos</small>
         </div>
       </div>
       <div class="col-12 col-md-4">
@@ -148,7 +148,7 @@
           <div class="d-flex justify-content-between align-items-center gap-1">
             <span class="kpi-label">Nidos y Cajas</span>
             <div class="d-flex align-items-center gap-1">
-              <select id="filtro-ano-nidos-index" class="form-select form-select-sm py-0 px-1 fw-semibold" style="width: auto; font-size: 0.68rem; height: 20px;" title="Filtrar nidos ocupados y pollos por año" onchange="window.aplicarFiltroAnoNidosIndex(this.value)">
+              <select id="filtro-ano-nidos-index" class="form-select form-select-sm py-0 px-1 fw-semibold" style="width: auto; font-size: 0.68rem; height: 20px;" title="Filtrar capturas, recapturas y nidos por año" onchange="window.aplicarFiltroAnoNidosIndex(this.value)">
                 <option value="todos" selected>Todos los años</option>
               </select>
               <span>🪹</span>
@@ -248,22 +248,6 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    function obtenerEspecie(r) {
-      var cand = r.especie || r.nombreComun || r.especieComun || r.ave || r.taxon || "";
-      var txt = String(cand).trim();
-      return txt || "Sin especie";
-    }
-
-    function formatearFecha(f) {
-      if (!f) return "—";
-      var s = String(f).trim();
-      if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
-        var p = s.slice(0, 10).split("-");
-        return `${p[2]}/${p[1]}/${p[0]}`;
-      }
-      return s;
-    }
-
     function fechaStamp(f) {
       if (!f) return 0;
       var s = String(f).trim();
@@ -316,27 +300,6 @@
           return false;
         }
 
-        var recapturasCount = capturas.filter(r => {
-          var tc = String(r.tipoCaptura || "").toLowerCase();
-          return tc.includes("recaptura") || tc.includes("control") || tc === "r" || tc === "c";
-        }).length;
-
-        var ordenadas = [...capturas].sort((a, b) => {
-          var oa = (typeof a._ordenEntrada === "number") ? a._ordenEntrada : 0;
-          var ob = (typeof b._ordenEntrada === "number") ? b._ordenEntrada : 0;
-          if (ob !== oa) return ob - oa;
-          return fechaStamp(b.fecha) - fechaStamp(a.fecha);
-        });
-
-        document.getElementById("kpi-total-capturas").innerText = capturas.length;
-        document.getElementById("kpi-sub-capturas").innerText = `${capturas.length - recapturasCount} anillamientos nuevos`;
-        document.getElementById("kpi-recapturas").innerText = recapturasCount;
-
-        var ultimaReg = ordenadas.length > 0 ? ordenadas[0] : null;
-        var ultimaFecha = ultimaReg ? formatearFecha(ultimaReg.fecha) : "—";
-        var ultimaEspecie = ultimaReg ? obtenerEspecie(ultimaReg) : "—";
-        var ultimoAnillo = ultimaReg ? (ultimaReg.metal || ultimaReg.pvc || "") : "";
-
         function extraerAnoIdx(fStr) {
           if (!fStr) return "";
           var s = String(fStr).trim();
@@ -348,6 +311,31 @@
           return mAny ? mAny[0] : "";
         }
 
+        function renderResumenCapturasPorAno(anoFiltro) {
+          var anoSel = anoFiltro || "todos";
+          var capturasFiltradas = (anoSel === "todos")
+            ? capturas
+            : capturas.filter(a => extraerAnoIdx(a.fecha) === anoSel);
+
+          var recapturasCount = capturasFiltradas.filter(r => {
+            var tc = String(r.tipoCaptura || "").toLowerCase();
+            return Boolean(r.esRecaptura) || tc.includes("recaptura") || tc.includes("control") || tc === "r" || tc === "c";
+          }).length;
+
+          var nuevasCount = capturasFiltradas.length - recapturasCount;
+          var pctRecapturas = capturasFiltradas.length > 0
+            ? ((recapturasCount / capturasFiltradas.length) * 100).toFixed(1)
+            : "0.0";
+
+          document.getElementById("kpi-total-capturas").innerText = capturasFiltradas.length;
+          document.getElementById("kpi-sub-capturas").innerText = anoSel === "todos"
+            ? `${nuevasCount} anillamientos nuevos`
+            : `${nuevasCount} nuevos en ${anoSel}`;
+
+          document.getElementById("kpi-recapturas").innerText = recapturasCount;
+          document.getElementById("kpi-sub-recapturas").innerText = `${pctRecapturas}% del total · Controles previos`;
+        }
+
         function poblarSelectorAnosIndex(anoSeleccionado) {
           var anosSet = new Set();
           nidosRecords.forEach(n => {
@@ -355,10 +343,8 @@
             if (y) anosSet.add(y);
           });
           capturas.forEach(a => {
-            if (esPolloAnillado(a)) {
-              var y = extraerAnoIdx(a.fecha);
-              if (y) anosSet.add(y);
-            }
+            var y = extraerAnoIdx(a.fecha);
+            if (y) anosSet.add(y);
           });
           var sel = document.getElementById("filtro-ano-nidos-index");
           if (!sel) return;
@@ -367,11 +353,9 @@
           ordenados.forEach(y => {
             sel.innerHTML += `<option value="${y}">${y}</option>`;
           });
-          if (anoSeleccionado && anoSeleccionado !== "todos" && ordenados.includes(anoSeleccionado)) {
-            sel.value = anoSeleccionado;
-          } else {
-            sel.value = "todos";
-          }
+          sel.value = (anoSeleccionado && anoSeleccionado !== "todos" && ordenados.includes(anoSeleccionado))
+            ? anoSeleccionado
+            : "todos";
         }
 
         function renderResumenNidosPorAno(anoFiltro) {
@@ -485,10 +469,13 @@
         }
 
         window.aplicarFiltroAnoNidosIndex = function(ano) {
-          renderResumenNidosPorAno(ano || "todos");
+          var sel = ano || "todos";
+          renderResumenCapturasPorAno(sel);
+          renderResumenNidosPorAno(sel);
         };
 
         poblarSelectorAnosIndex("todos");
+        renderResumenCapturasPorAno("todos");
         renderResumenNidosPorAno("todos");
 
         if (badgeConn) {
@@ -508,3 +495,4 @@
   </script>
 </body>
 </html>
+```[cite: 15]
