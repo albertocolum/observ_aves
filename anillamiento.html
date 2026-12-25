@@ -23,7 +23,6 @@
     .form-label { font-weight: 600; color: #4a5568; font-size: 0.8rem; margin-bottom: 3px; }
     .required-asterisk { color: #e53e3e; }
 
-    /* TABLA COMPACTA PARA 20 REGISTROS CUADRADA CON EL PANEL IZQUIERDO */
     .table-history { font-size: 0.76rem; width: 100%; margin-bottom: 0; }
     .table-history th, .table-history td {
       padding: 4.5px 5px !important;
@@ -37,7 +36,6 @@
     .badge-pvc { background-color: #15803d; color: #ffffff; letter-spacing: 0.2px; font-family: monospace; font-size: 0.71rem; padding: 3px 6px; }
     .badge-cond { font-size: 0.71rem; padding: 3px 6px; }
 
-    /* ESTILO DISTINTIVO PARA RECAPTURAS Y CONTROLES */
     tr.fila-recaptura td {
       background-color: #fef3c7 !important;
     }
@@ -81,12 +79,8 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .toast-aviso-flotante.is-error {
-      border-left-color: #dc2626;
-    }
-    .toast-aviso-flotante.is-info {
-      border-left-color: #2563eb;
-    }
+    .toast-aviso-flotante.is-error { border-left-color: #dc2626; }
+    .toast-aviso-flotante.is-info { border-left-color: #2563eb; }
     .barra-filtros-tabla {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -94,11 +88,7 @@
       padding: 8px 10px;
       margin-bottom: 10px;
     }
-    .num-col {
-      font-variant-numeric: tabular-nums;
-      text-align: center !important;
-      color: #334155;
-    }
+    .num-col { font-variant-numeric: tabular-nums; text-align: center !important; color: #334155; }
     .bloque-sesion-fija {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -106,7 +96,6 @@
       padding: 8px 10px;
       margin-bottom: 8px;
     }
-
     .nota-campo-box {
       background: #f8fafc;
       border: 1px dashed #cbd5e1;
@@ -128,9 +117,7 @@
       padding: 16px;
       animation: fadeOverlayIn 0.18s ease-out;
     }
-    .modal-confirm-overlay.is-open {
-      display: flex;
-    }
+    .modal-confirm-overlay.is-open { display: flex; }
     .modal-confirm-card {
       width: 100%;
       max-width: 520px;
@@ -149,9 +136,8 @@
       justify-content: space-between;
       align-items: center;
     }
-    .modal-confirm-header.is-danger {
-      background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
-    }
+    .modal-confirm-header.is-danger { background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%); }
+    .modal-confirm-header.is-amber { background: linear-gradient(135deg, #b45309 0%, #d97706 100%); }
     .modal-confirm-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -162,26 +148,10 @@
       padding: 12px 14px;
       font-size: 0.8rem;
     }
-    .modal-confirm-item-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: #64748b;
-      font-weight: 700;
-    }
-    .modal-confirm-item-val {
-      color: #0f172a;
-      font-weight: 600;
-      word-break: break-word;
-    }
-    @keyframes fadeOverlayIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @keyframes popCardIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    .modal-confirm-item-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.4px; color: #64748b; font-weight: 700; }
+    .modal-confirm-item-val { color: #0f172a; font-weight: 600; word-break: break-word; }
+    @keyframes fadeOverlayIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popCardIn { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
   </style>
 </head>
 <body>
@@ -246,12 +216,12 @@
                 <div class="col-md-6">
                   <label class="form-label">Anilla Metálica <span class="required-asterisk">*</span></label>
                   <input type="text" id="input-metal-anil" class="form-control form-control-sm" placeholder="Ej: M32481" onblur="verificarAnillaRepetida(this.value, 'metal')" required>
-                  <div id="alerta-metal" class="form-text text-danger fw-bold" style="display:none; font-size: 0.70rem;"></div>
+                  <div id="alerta-metal" class="form-text text-warning fw-bold" style="display:none; font-size: 0.70rem;"></div>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label">Anilla PVC / Marca Alar</label>
                   <input type="text" id="input-pvc-anil" class="form-control form-control-sm" placeholder="Ej: C/CR" onblur="verificarAnillaRepetida(this.value, 'pvc')">
-                  <div id="alerta-pvc" class="form-text text-danger fw-bold" style="display:none; font-size: 0.70rem;"></div>
+                  <div id="alerta-pvc" class="form-text text-warning fw-bold" style="display:none; font-size: 0.70rem;"></div>
                 </div>
               </div>
 
@@ -323,7 +293,6 @@
                 </div>
               </div>
 
-              <!-- INDICADOR DE CONDICIÓN FÍSICA EN VIVO -->
               <div id="indicador-condicion-vivo" class="condicion-box-vivo mb-2">
                 🦅 <b>Condición:</b> <span class="badge bg-info text-dark">Normal</span>
               </div>
@@ -335,7 +304,6 @@
             </form>
           </div>
 
-          <!-- PIE DEL PANEL IZQUIERDO PARA EQUILIBRAR ALTURA CON LOS 20 REGISTROS -->
           <div class="pt-2">
             <div class="nota-campo-box mb-2">
               <div class="fw-bold text-dark mb-1">Escala Condición Física:</div>
@@ -363,7 +331,7 @@
         </div>
       </div>
 
-      <!-- COLUMNA DERECHA: TABLA (20 REGISTROS POR PÁGINA) Y ACCIONES -->
+      <!-- COLUMNA DERECHA: TABLA -->
       <div class="col-xl-9 col-lg-8 d-flex">
         <div class="card-panel w-100">
           <div>
@@ -451,13 +419,12 @@
             <span id="info-paginacion" class="small fw-semibold text-muted">Página 1 de 1</span>
             <button class="btn btn-outline-primary btn-sm px-3 py-0" id="btn-siguiente" onclick="cambiarPagina(1)">Siguiente &rarr;</button>
           </div>
-
         </div>
       </div>
     </div>
   </div>
 
-  <!-- VENTANA EMERGENTE DINÁMICA DE CONFIRMACIÓN -->
+  <!-- MODAL DE CONFIRMACIÓN -->
   <div id="modal-confirm-anil" class="modal-confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-titulo">
     <div class="modal-confirm-card">
       <div id="modal-confirm-header" class="modal-confirm-header">
@@ -501,7 +468,6 @@
     var registrosPorPagina = 20;
 
     const ESTADOS_VALIDOS = ["Muy buena", "Buena", "Normal", "Mala", "Muy mala"];
-
     document.getElementById('input-fecha-anil').value = new Date().toISOString().slice(0,10);
 
     var toastTimer = null;
@@ -513,9 +479,7 @@
       el.className = "toast-aviso-flotante" + (tipo === "error" ? " is-error" : (tipo === "info" ? " is-info" : ""));
       el.style.display = "flex";
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(function() {
-        el.style.display = "none";
-      }, 3200);
+      toastTimer = setTimeout(function() { el.style.display = "none"; }, 3200);
     };
 
     window.ocultarToast = function() {
@@ -524,15 +488,8 @@
     };
 
     window.limpiarCamposAve = function() {
-      document.getElementById('input-metal-anil').value = "";
-      document.getElementById('input-pvc-anil').value = "";
-      document.getElementById('input-ala-anil').value = "";
-      document.getElementById('input-p8-anil').value = "";
-      document.getElementById('input-cola-anil').value = "";
-      document.getElementById('input-r5-anil').value = "";
-      document.getElementById('input-tarso-anil').value = "";
-      document.getElementById('input-peso-anil').value = "";
-      document.getElementById('input-grasa-anil').value = "";
+      ['input-metal-anil','input-pvc-anil','input-ala-anil','input-p8-anil','input-cola-anil','input-r5-anil','input-tarso-anil','input-peso-anil','input-grasa-anil']
+        .forEach(id => { document.getElementById(id).value = ""; });
       document.getElementById('alerta-metal').style.display = 'none';
       document.getElementById('alerta-pvc').style.display = 'none';
       window.evaluarCondicionEnVivo();
@@ -540,24 +497,18 @@
     };
 
     function obtenerListaFiltrada() {
-      var qEl = document.getElementById("filtro-busqueda-anil");
-      var tipoEl = document.getElementById("filtro-tipo-captura");
-      var espEl = document.getElementById("filtro-especie-anil");
-
-      var q = qEl ? String(qEl.value || "").trim().toLowerCase() : "";
-      var tipo = tipoEl ? String(tipoEl.value || "todas") : "todas";
-      var esp = espEl ? String(espEl.value || "todas") : "todas";
+      var q = String(document.getElementById("filtro-busqueda-anil")?.value || "").trim().toLowerCase();
+      var tipo = String(document.getElementById("filtro-tipo-captura")?.value || "todas");
+      var esp = String(document.getElementById("filtro-especie-anil")?.value || "todas");
 
       return window.anillamientos.filter(function(r) {
         if (tipo !== "todas") {
           var tc = String(r.tipoCaptura || "").toLowerCase();
-          var esRec = tc.includes("recaptura") || tc.includes("control") || tc === "r" || tc === "c";
+          var esRec = Boolean(r.esRecaptura) || tc.includes("recaptura") || tc.includes("control") || tc === "r" || tc === "c";
           if (tipo === "recaptura" && !esRec) return false;
           if (tipo === "anillamiento" && esRec) return false;
         }
-        if (esp !== "todas") {
-          if (String(r.especie || "").trim().toLowerCase() !== esp.toLowerCase()) return false;
-        }
+        if (esp !== "todas" && String(r.especie || "").trim().toLowerCase() !== esp.toLowerCase()) return false;
         if (q) {
           var metal = String(r.metal || "").toLowerCase();
           var pvc = formatearPvcLimpio(r.pvc).toLowerCase();
@@ -568,32 +519,19 @@
       });
     }
 
-    window.aplicarFiltrosYRenderizar = function() {
-      paginaActual = 1;
-      renderizarTablaPaginada();
-    };
-
+    window.aplicarFiltrosYRenderizar = function() { paginaActual = 1; renderizarTablaPaginada(); };
     window.resetearFiltrosTabla = function() {
-      var qEl = document.getElementById("filtro-busqueda-anil");
-      var tipoEl = document.getElementById("filtro-tipo-captura");
-      var espEl = document.getElementById("filtro-especie-anil");
-      if (qEl) qEl.value = "";
-      if (tipoEl) tipoEl.value = "todas";
-      if (espEl) espEl.value = "todas";
+      document.getElementById("filtro-busqueda-anil").value = "";
+      document.getElementById("filtro-tipo-captura").value = "todas";
+      document.getElementById("filtro-especie-anil").value = "todas";
       paginaActual = 1;
       renderizarTablaPaginada();
       window.mostrarToast("Filtros restablecidos", "info");
     };
 
     function leerMapaCondicionesGraficas() {
-      try {
-        var raw = localStorage.getItem("evaluacion_condicion_por_clave");
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem("evaluacion_condicion_por_clave") || "{}"); } catch (e) { return {}; }
     }
-
     function normalizarEstadoCincoNiveles(rawEstado) {
       var s = String(rawEstado || "").trim().toLowerCase();
       if (s === "muy buena" || s.includes("muy buena") || s.includes("elevado")) return "Muy buena";
@@ -602,28 +540,21 @@
       if (s === "mala" || s.includes("mala") || s.includes("alerta") || s.includes("leve")) return "Mala";
       return "Normal";
     }
-
     function badgeParaEstadoCincoNiveles(estado) {
       switch (estado) {
         case "Muy buena": return "bg-primary";
         case "Buena": return "bg-success";
         case "Mala": return "bg-warning text-dark";
         case "Muy mala": return "bg-danger";
-        case "Normal":
         default: return "bg-info text-dark";
       }
     }
-
     function normalizarFechaClave(f) {
       if (!f) return '';
       var s = String(f).trim();
-      if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
-        var p = s.slice(0, 10).split('-');
-        return `${p[2]}/${p[1]}/${p[0]}`;
-      }
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) { var p = s.slice(0, 10).split('-'); return `${p[2]}/${p[1]}/${p[0]}`; }
       return s;
     }
-
     function parseNum(v) {
       if (v === null || v === undefined) return NaN;
       var s = String(v).replace(/[^\d.,-]/g, '').replace(',', '.').trim();
@@ -631,7 +562,6 @@
       var n = parseFloat(s);
       return (!isNaN(n) && n > 0) ? n : NaN;
     }
-
     function normalizarSexo(raw) {
       var s = String(raw || '').trim().toLowerCase();
       if (s === 'm' || s === 'macho' || s === 'male') return 'Macho';
@@ -643,51 +573,22 @@
       var mapa = leerMapaCondicionesGraficas();
       var metalNorm = String(item.metal || '').trim().toLowerCase();
       var fechaNorm = normalizarFechaClave(item.fecha);
-
-      var matchGraficas = null;
-      if (item.docId && mapa['doc:' + item.docId]) {
-        matchGraficas = mapa['doc:' + item.docId];
-      } else if (metalNorm && fechaNorm && mapa['mf:' + metalNorm + '|' + fechaNorm]) {
-        matchGraficas = mapa['mf:' + metalNorm + '|' + fechaNorm];
-      } else if (metalNorm && mapa['m:' + metalNorm]) {
-        matchGraficas = mapa['m:' + metalNorm];
-      }
-
+      var matchGraficas = (item.docId && mapa['doc:' + item.docId]) || (metalNorm && fechaNorm && mapa['mf:' + metalNorm + '|' + fechaNorm]) || (metalNorm && mapa['m:' + metalNorm]);
       if (matchGraficas && matchGraficas.estado) {
         var estSync = normalizarEstadoCincoNiveles(matchGraficas.estado);
-        return {
-          corta: estSync,
-          badge: badgeParaEstadoCincoNiveles(estSync),
-          detalle: matchGraficas.detalle || estSync
-        };
+        return { corta: estSync, badge: badgeParaEstadoCincoNiveles(estSync), detalle: matchGraficas.detalle || estSync };
       }
-
-      var ala = parseNum(item.ala);
-      var peso = parseNum(item.peso);
-      var sexo = normalizarSexo(item.sexo);
+      var ala = parseNum(item.ala), peso = parseNum(item.peso), sexo = normalizarSexo(item.sexo);
       var espLower = String(item.especie || '').trim().toLowerCase();
       var esCernicalo = (!espLower || espLower.includes('tinnunculus') || espLower.includes('cernícalo') || espLower.includes('cernicalo') || espLower.includes('fal tin'));
-
-      var estado = "Normal";
-      var detalle = "Condición normal";
-
+      var estado = "Normal", detalle = "Condición normal";
       if (!isNaN(ala) && !isNaN(peso)) {
         if (esCernicalo && (sexo === 'Macho' || sexo === 'Hembra')) {
-          var umbral = (sexo === 'Macho')
-            ? Math.round((148 + (ala - 225) * 0.7333) * 10) / 10
-            : Math.round((165 + (ala - 235) * 0.8333) * 10) / 10;
-
-          if (peso <= umbral - 14) {
-            estado = "Muy mala";
-          } else if (peso <= umbral) {
-            estado = "Mala";
-          } else if (peso >= umbral + 45) {
-            estado = "Muy buena";
-          } else if (peso > umbral + 12) {
-            estado = "Buena";
-          } else {
-            estado = "Normal";
-          }
+          var umbral = (sexo === 'Macho') ? Math.round((148 + (ala - 225) * 0.7333) * 10) / 10 : Math.round((165 + (ala - 235) * 0.8333) * 10) / 10;
+          if (peso <= umbral - 14) estado = "Muy mala";
+          else if (peso <= umbral) estado = "Mala";
+          else if (peso >= umbral + 45) estado = "Muy buena";
+          else if (peso > umbral + 12) estado = "Buena";
           detalle = `Peso: ${peso}g · Umbral: ${umbral.toFixed(1)}g · Ratio: ${(peso / ala).toFixed(2)} g/mm`;
         } else {
           var ratio = peso / ala;
@@ -695,63 +596,56 @@
           else if (ratio < 0.70) estado = "Mala";
           else if (ratio > 0.92) estado = "Muy buena";
           else if (ratio > 0.83) estado = "Buena";
-          else estado = "Normal";
           detalle = `Peso: ${peso}g · Ratio: ${ratio.toFixed(2)} g/mm`;
         }
       }
-
       if (!ESTADOS_VALIDOS.includes(estado)) estado = "Normal";
-
-      return {
-        corta: estado,
-        badge: badgeParaEstadoCincoNiveles(estado),
-        detalle: detalle
-      };
+      return { corta: estado, badge: badgeParaEstadoCincoNiveles(estado), detalle: detalle };
     };
 
     window.evaluarCondicionEnVivo = function() {
       var box = document.getElementById('indicador-condicion-vivo');
       if (!box) return;
-      var item = {
+      var res = window.calcularCondicionRegistro({
         especie: document.getElementById('input-especie-anil').value,
         edad: document.getElementById('input-edad-anil').value,
         sexo: document.getElementById('input-sexo-anil').value,
         ala: document.getElementById('input-ala-anil').value,
         peso: document.getElementById('input-peso-anil').value
-      };
-      var res = window.calcularCondicionRegistro(item);
+      });
       box.innerHTML = `🦅 <b>Condición:</b> <span class="badge ${res.badge}">${res.corta}</span> <small class="text-muted ms-1">${res.detalle}</small>`;
     };
 
     function formatearFecha(fechaStr) {
       if (!fechaStr) return '-';
-      if (fechaStr.includes('-')) {
-        var p = fechaStr.split('-');
-        if (p.length === 3) return `${p[2]}/${p[1]}/${p[0]}`;
-      }
+      if (fechaStr.includes('-')) { var p = fechaStr.split('-'); if (p.length === 3) return `${p[2]}/${p[1]}/${p[0]}`; }
       return fechaStr;
     }
-
     function formatearEspecieAbreviada(esp) {
       if (!esp) return '-';
       let s = String(esp).trim();
       if (/^[A-Z]{3}\s+[A-Z]{3}$/.test(s)) return s;
-      
       let partes = s.split(/\s+/);
-      if (partes.length >= 2) {
-        let gen = partes[0].substring(0, 3).toUpperCase();
-        let sp = partes[1].substring(0, 3).toUpperCase();
-        return `${gen} ${sp}`;
-      }
-      return s.toUpperCase();
+      return partes.length >= 2 ? `${partes[0].substring(0, 3).toUpperCase()} ${partes[1].substring(0, 3).toUpperCase()}` : s.toUpperCase();
     }
-
     function formatearPvcLimpio(pvcStr) {
       if (!pvcStr || pvcStr === "-") return "-";
-      let limpio = String(pvcStr).trim();
-      limpio = limpio.replace(/^LBGW\s*\(([^)]+)\)$/i, '$1');
-      limpio = limpio.replace(/^LBGW\s*/i, '');
+      let limpio = String(pvcStr).trim().replace(/^LBGW\s*\(([^)]+)\)$/i, '$1').replace(/^LBGW\s*/i, '');
       return limpio.trim() || "-";
+    }
+
+    function buscarRegistroPrevioPorAnilla(metal, pvc, excluirDocId) {
+      var mNorm = String(metal || '').trim().toLowerCase();
+      var pNorm = formatearPvcLimpio(pvc).toLowerCase();
+      var candidatos = window.anillamientos.filter(function(item) {
+        if (excluirDocId && item.docId === excluirDocId) return false;
+        var matchMetal = mNorm && String(item.metal || '').trim().toLowerCase() === mNorm;
+        var matchPvc = pNorm && pNorm !== '-' && formatearPvcLimpio(item.pvc).toLowerCase() === pNorm;
+        return matchMetal || matchPvc;
+      });
+      if (!candidatos.length) return null;
+      candidatos.sort((a, b) => fechaAStamp(a.fecha) - fechaAStamp(b.fecha));
+      return candidatos[0];
     }
 
     window.verificarAnillaRepetida = function(valor, tipo) {
@@ -759,65 +653,46 @@
       let divAlerta = document.getElementById(tipo === 'metal' ? 'alerta-metal' : 'alerta-pvc');
       let editId = document.getElementById('input-edit-docid').value;
 
-      if (!valTrim || valTrim === '-') {
-        divAlerta.style.display = 'none';
-        return;
-      }
+      if (!valTrim || valTrim === '-') { divAlerta.style.display = 'none'; return; }
 
-      let repetida = window.anillamientos.some(item => {
-        if (editId && item.docId === editId) return false;
-        if (tipo === 'metal') {
-          return String(item.metal || '').trim().toLowerCase() === valTrim.toLowerCase();
-        } else {
-          return formatearPvcLimpio(item.pvc).toLowerCase() === valTrim.toLowerCase();
-        }
-      });
-
-      if (repetida) {
+      var previo = buscarRegistroPrevioPorAnilla(tipo === 'metal' ? valTrim : '', tipo === 'pvc' ? valTrim : '', editId);
+      if (previo) {
         var datosOrd = ordenarCapturasFechaYAnilla(window.anillamientos);
-        var idxEncontrado = datosOrd.findIndex(item => {
-          if (tipo === 'metal') {
-            return String(item.metal || '').trim().toLowerCase() === valTrim.toLowerCase();
-          } else {
-            return formatearPvcLimpio(item.pvc).toLowerCase() === valTrim.toLowerCase();
-          }
-        });
-        var regEncontrado = idxEncontrado >= 0 ? datosOrd[idxEncontrado] : null;
+        var idxEncontrado = datosOrd.findIndex(item => item.docId === previo.docId);
         var pagEncontrada = idxEncontrado >= 0 ? Math.floor(idxEncontrado / registrosPorPagina) + 1 : 1;
-        var fechaTxt = regEncontrado && regEncontrado.fecha ? ` (${formatearFecha(regEncontrado.fecha)})` : '';
-        divAlerta.innerHTML = `⚠️ Ya existe "${esc(valTrim)}"${esc(fechaTxt)} en <b>Pág. ${pagEncontrada}</b>. <button type="button" class="btn btn-link btn-sm p-0 align-baseline fw-bold" style="font-size:0.70rem;" onclick="irAPaginaYResaltar(${pagEncontrada}, '${esc(valTrim)}')">Ver</button>`;
+        var fechaTxt = previo.fecha ? ` (${formatearFecha(previo.fecha)})` : '';
+        if (!editId) {
+          document.getElementById('input-tipo-captura').value = 'Recaptura';
+          divAlerta.innerHTML = `🔁 Anilla ya registrada${esc(fechaTxt)} en <b>Pág. ${pagEncontrada}</b>. Se guardará como <b>Recaptura nueva</b> sin borrar el original. <button type="button" class="btn btn-link btn-sm p-0 align-baseline fw-bold" style="font-size:0.70rem;" onclick="irAPaginaYResaltar(${pagEncontrada}, '${esc(valTrim)}')">Ver</button>`;
+        } else {
+          divAlerta.innerHTML = `⚠️ Ya existe "${esc(valTrim)}"${esc(fechaTxt)} en <b>Pág. ${pagEncontrada}</b>.`;
+        }
         divAlerta.style.display = 'block';
       } else {
         divAlerta.style.display = 'none';
       }
-    }
+    };
 
     function comprobarPresetNidada() {
       var rawPreset = localStorage.getItem("preset_anillamiento_nidada");
-      if (rawPreset) {
-        try {
-          var p = JSON.parse(rawPreset);
-          if (p.codigoNido) document.getElementById('input-codigo-nido-anil').value = p.codigoNido;
-          if (p.especie) document.getElementById('input-especie-anil').value = p.especie;
-          if (p.lat && p.lng) document.getElementById('input-coords-anil').value = `${p.lat}, ${p.lng}`;
-          if (p.localidad) document.getElementById('input-localidad-anil').value = p.localidad;
-          if (p.edad) document.getElementById('input-edad-anil').value = p.edad;
-          
-          localStorage.removeItem("preset_anillamiento_nidada");
-          window.evaluarCondicionEnVivo();
-        } catch (e) {
-          console.error("Error leyendo preset de nidada:", e);
-        }
-      }
+      if (!rawPreset) return;
+      try {
+        var p = JSON.parse(rawPreset);
+        if (p.codigoNido) document.getElementById('input-codigo-nido-anil').value = p.codigoNido;
+        if (p.especie) document.getElementById('input-especie-anil').value = p.especie;
+        if (p.lat && p.lng) document.getElementById('input-coords-anil').value = `${p.lat}, ${p.lng}`;
+        if (p.localidad) document.getElementById('input-localidad-anil').value = p.localidad;
+        if (p.edad) document.getElementById('input-edad-anil').value = p.edad;
+        localStorage.removeItem("preset_anillamiento_nidada");
+        window.evaluarCondicionEnVivo();
+      } catch (e) { console.error("Error leyendo preset de nidada:", e); }
     }
 
     async function cargarDatosFirebase() {
       try {
         const snapNidos = await getDocs(collection(db, "nidos"));
         window.nidosGlobal = [];
-        snapNidos.forEach((docSnap) => {
-          window.nidosGlobal.push({ docId: docSnap.id, ...docSnap.data() });
-        });
+        snapNidos.forEach((docSnap) => window.nidosGlobal.push({ docId: docSnap.id, ...docSnap.data() }));
 
         const querySnapshot = await getDocs(collection(db, "anillamientos"));
         window.anillamientos = [];
@@ -830,16 +705,13 @@
         });
         localStorage.setItem("anillamiento_biometria_data", JSON.stringify(window.anillamientos));
         renderizarTablaPaginada();
-      } catch (e) {
-        console.error("Error cargando anillamientos:", e);
-      }
+      } catch (e) { console.error("Error cargando anillamientos:", e); }
     }
 
     window.actualizarLocalidadDesdeCoords = function() {
       var p = document.getElementById('input-coords-anil').value.split(',');
       if (p.length === 2 && !isNaN(parseFloat(p[0])) && !isNaN(parseFloat(p[1]))) {
-        var lat = parseFloat(p[0]), lng = parseFloat(p[1]);
-        fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=10`)
+        fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${parseFloat(p[0])}&lon=${parseFloat(p[1])}&zoom=10`)
           .then(res => res.json())
           .then(data => {
             if (data && data.display_name) {
@@ -849,51 +721,31 @@
               document.getElementById('input-localidad-anil').value = provincia ? `${lugar} / ${provincia}` : lugar;
             }
           });
-      } else {
-        window.mostrarToast("Introduce coordenadas válidas", "error");
-      }
-    }
+      } else { window.mostrarToast("Introduce coordenadas válidas", "error"); }
+    };
 
-    function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+    function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
     function corregirLatitudJS(rawLat) {
       if (rawLat === undefined || rawLat === null) return 39.7709;
       let s = String(rawLat).replace(',', '.');
-      if ((s.match(/\./g) || []).length > 1) {
-        let partes = s.split('.');
-        s = partes[0] + '.' + partes.slice(1).join('');
-      }
+      if ((s.match(/\./g) || []).length > 1) { let partes = s.split('.'); s = partes[0] + '.' + partes.slice(1).join(''); }
       let val = parseFloat(s);
       if (isNaN(val)) return 39.7709;
-      if (1.0 <= val && val < 10.0) {
-        val = val * 10.0;
-      } else if (val > 90) {
-        while (val > 90) {
-          val = val / 10.0;
-        }
-      }
+      if (1.0 <= val && val < 10.0) val = val * 10.0;
+      else if (val > 90) while (val > 90) val = val / 10.0;
       return val;
     }
 
     var resolverConfirmacionPendiente = null;
-
     window.resolverModalConfirmacion = function(aceptado) {
       var overlay = document.getElementById("modal-confirm-anil");
-      if (overlay) {
-        overlay.classList.remove("is-open");
-      }
+      if (overlay) overlay.classList.remove("is-open");
       var fn = resolverConfirmacionPendiente;
       resolverConfirmacionPendiente = null;
-      if (typeof fn === "function") {
-        fn(Boolean(aceptado));
-      }
+      if (typeof fn === "function") fn(Boolean(aceptado));
     };
-
-    document.addEventListener("keydown", function(ev) {
-      if (ev.key === "Escape" && resolverConfirmacionPendiente) {
-        resolverModalConfirmacion(false);
-      }
-    });
+    document.addEventListener("keydown", function(ev) { if (ev.key === "Escape" && resolverConfirmacionPendiente) resolverModalConfirmacion(false); });
 
     function abrirModalConfirmacion(opts) {
       return new Promise(function(resolve) {
@@ -904,19 +756,16 @@
         var subtitulo = document.getElementById("modal-confirm-subtitulo");
         var cuerpo = document.getElementById("modal-confirm-cuerpo");
         var btnAceptar = document.getElementById("modal-confirm-btn-aceptar");
-
-        if (!overlay || !cuerpo || !btnAceptar) {
-          resolve(window.confirm((opts && opts.textoFallback) || "¿Confirmar acción?"));
-          return;
-        }
+        if (!overlay || !cuerpo || !btnAceptar) { resolve(window.confirm((opts && opts.textoFallback) || "¿Confirmar acción?")); return; }
 
         resolverConfirmacionPendiente = resolve;
         header.classList.toggle("is-danger", Boolean(opts && opts.peligro));
+        header.classList.toggle("is-amber", Boolean(opts && opts.ambar && !(opts && opts.peligro)));
         badge.innerText = (opts && opts.badge) || "CONFIRMACIÓN";
         titulo.innerText = (opts && opts.titulo) || "Confirmar datos";
         subtitulo.innerText = (opts && opts.subtitulo) || "Revisa los valores antes de continuar.";
         cuerpo.innerHTML = (opts && opts.htmlCuerpo) || "";
-        btnAceptar.className = "btn btn-sm px-4 fw-bold " + ((opts && opts.peligro) ? "btn-danger" : "btn-success");
+        btnAceptar.className = "btn btn-sm px-4 fw-bold " + ((opts && opts.peligro) ? "btn-danger" : ((opts && opts.ambar) ? "btn-warning text-dark" : "btn-success"));
         btnAceptar.innerText = (opts && opts.textoAceptar) || "✅ Confirmar";
 
         overlay.classList.add("is-open");
@@ -929,7 +778,6 @@
       if (!metal) return window.mostrarToast("Indica la anilla metálica obligatoriamente", "error");
 
       var editDocId = document.getElementById('input-edit-docid').value;
-      var tipoCaptura = document.getElementById('input-tipo-captura').value;
       var codigoNido = document.getElementById('input-codigo-nido-anil').value.trim();
       var edad = document.getElementById('input-edad-anil').value;
       var sexo = document.getElementById('input-sexo-anil').value;
@@ -939,18 +787,38 @@
       var lat = parseFloat(c[0]), lng = parseFloat(c[1]);
       if (isNaN(lat) || isNaN(lng)) return window.mostrarToast("Coordenadas no válidas", "error");
 
+      var existenteEdit = editDocId ? window.anillamientos.find(a => a.docId === editDocId) : null;
+      var registroOrigen = !editDocId ? buscarRegistroPrevioPorAnilla(metal, pvc, null) : null;
+
+      var tipoCaptura = document.getElementById('input-tipo-captura').value;
+      var esRecapturaFinal = false;
+
+      if (editDocId && existenteEdit) {
+        var tcEdit = String(tipoCaptura || existenteEdit.tipoCaptura || "Anillamiento").toLowerCase();
+        esRecapturaFinal = Boolean(existenteEdit.esRecaptura) || tcEdit.includes("recaptura") || tcEdit.includes("control");
+      } else if (registroOrigen) {
+        tipoCaptura = "Recaptura";
+        esRecapturaFinal = true;
+      } else {
+        var tcSel = String(tipoCaptura || "Anillamiento").toLowerCase();
+        esRecapturaFinal = tcSel.includes("recaptura") || tcSel.includes("control");
+      }
+
       var maxOrden = window.anillamientos.reduce((max, a) => {
         var o = (typeof a._ordenEntrada === "number") ? a._ordenEntrada : 0;
         return o > max ? o : max;
       }, 0);
-      var existenteEdit = editDocId ? window.anillamientos.find(a => a.docId === editDocId) : null;
-      var ordenAsignado = existenteEdit && typeof existenteEdit._ordenEntrada === "number"
+      var ordenAsignado = (editDocId && existenteEdit && typeof existenteEdit._ordenEntrada === "number")
         ? existenteEdit._ordenEntrada
         : (maxOrden + 1);
 
       var item = {
         _ordenEntrada: ordenAsignado,
-        tipoCaptura: tipoCaptura,
+        tipoCaptura: esRecapturaFinal ? "Recaptura" : tipoCaptura,
+        tipoRegistro: esRecapturaFinal ? "recaptura" : "anillamiento",
+        esRecaptura: esRecapturaFinal,
+        registroOrigenId: editDocId ? (existenteEdit?.registroOrigenId || null) : (registroOrigen ? registroOrigen.docId : null),
+        fechaAnillamientoOriginal: editDocId ? (existenteEdit?.fechaAnillamientoOriginal || null) : (registroOrigen ? (registroOrigen.fecha || null) : null),
         codigoNido: codigoNido || "-",
         fecha: document.getElementById('input-fecha-anil').value,
         localidad: document.getElementById('input-localidad-anil').value,
@@ -971,6 +839,12 @@
       };
 
       var condPreview = window.calcularCondicionRegistro(item);
+      var avisoRecapturaHtml = (!editDocId && registroOrigen)
+        ? `<div class="mt-2 p-2 rounded bg-warning bg-opacity-25 border border-warning small text-dark">
+             🔁 <b>Recaptura independiente:</b> se conservará intacto el primer anillamiento del <b>${esc(formatearFecha(registroOrigen.fecha))}</b> y se creará un segundo registro como <b>Recaptura</b>.
+           </div>`
+        : "";
+
       var resumenGuardarHtml = `
         <div class="modal-confirm-grid">
           <div><div class="modal-confirm-item-label">Anilla Metálica</div><div class="modal-confirm-item-val text-primary">${esc(item.metal)}</div></div>
@@ -980,16 +854,21 @@
           <div><div class="modal-confirm-item-label">Edad & Sexo</div><div class="modal-confirm-item-val">Edad ${esc(item.edad)} · ${esc(item.sexo)}</div></div>
           <div><div class="modal-confirm-item-label">Nido / Localidad</div><div class="modal-confirm-item-val">${esc(item.codigoNido)} · ${esc(item.localidad)}</div></div>
           <div><div class="modal-confirm-item-label">Ala / Peso / Tarso</div><div class="modal-confirm-item-val">${esc(item.ala)} mm · ${esc(item.peso)} g · ${esc(item.tarso)} mm</div></div>
-          <div><div class="modal-confirm-item-label">Condición</div><div class="modal-confirm-item-val"><span class="badge ${condPreview.badge}">${esc(condPreview.corta)}</span></div></div>
+          <div><div class="modal-confirm-item-label">Condición</div><div class="modal-confirm-val"><span class="badge ${condPreview.badge}">${esc(condPreview.corta)}</span></div></div>
         </div>
+        ${avisoRecapturaHtml}
       `;
+
       var quiereGuardarAnil = await abrirModalConfirmacion({
-        badge: editDocId ? "ACTUALIZAR CAPTURA" : "NUEVA CAPTURA",
-        titulo: editDocId ? `Actualizar registro ${item.metal}` : `Guardar captura ${item.metal}`,
-        subtitulo: "Comprueba los datos biométricos y de marcaje antes de enviar a Firebase.",
+        badge: editDocId ? "ACTUALIZAR CAPTURA" : (registroOrigen ? "NUEVA RECAPTURA" : "NUEVA CAPTURA"),
+        titulo: editDocId ? `Actualizar registro ${item.metal}` : (registroOrigen ? `Guardar recaptura de ${item.metal}` : `Guardar captura ${item.metal}`),
+        subtitulo: editDocId
+          ? "Vas a modificar únicamente este registro concreto."
+          : (registroOrigen ? "Se creará un registro nuevo de recaptura sin sobrescribir el anillamiento original." : "Comprueba los datos biométricos y de marcaje antes de enviar a Firebase."),
         htmlCuerpo: resumenGuardarHtml,
-        textoAceptar: editDocId ? "💾 Actualizar registro" : "☁️ Guardar captura",
+        textoAceptar: editDocId ? "💾 Actualizar registro" : (registroOrigen ? "🔁 Guardar recaptura" : "☁️ Guardar captura"),
         peligro: false,
+        ambar: !editDocId && Boolean(registroOrigen),
         textoFallback: `¿Guardar registro con anilla [${item.metal}]?`
       });
       if (!quiereGuardarAnil) return;
@@ -1005,26 +884,22 @@
           if (codigoNido && codigoNido !== "-" && (sexo === "Macho" || sexo === "Hembra") && edad !== "1") {
             let marcaIdentificativa = pvc && pvc !== "-" ? `${metal} / ${pvc}` : metal;
             let nidosCoincidentes = window.nidosGlobal.filter(n => String(n.id || '').trim().toLowerCase() === codigoNido.toLowerCase());
-            
             if (nidosCoincidentes.length > 0) {
               let nidoMasReciente = nidosCoincidentes[0];
-              let nidoRef = doc(db, "nidos", nidoMasReciente.docId);
-              
               let datosActualizacion = {};
-              if (sexo === "Macho") {
-                datosActualizacion.macho = marcaIdentificativa;
-              } else if (sexo === "Hembra") {
-                datosActualizacion.hembra = marcaIdentificativa;
+              if (sexo === "Macho" && (!nidoMasReciente.macho || !esRecapturaFinal)) datosActualizacion.macho = marcaIdentificativa;
+              if (sexo === "Hembra" && (!nidoMasReciente.hembra || !esRecapturaFinal)) datosActualizacion.hembra = marcaIdentificativa;
+              if (Object.keys(datosActualizacion).length > 0) {
+                await updateDoc(doc(db, "nidos", nidoMasReciente.docId), datosActualizacion);
               }
-              
-              await updateDoc(nidoRef, datosActualizacion);
             }
           }
 
-          window.mostrarToast("Captura guardada en Firebase");
+          window.mostrarToast(esRecapturaFinal ? "Recaptura guardada como registro independiente" : "Captura guardada en Firebase");
           document.getElementById('input-metal-anil').value = "";
           document.getElementById('input-pvc-anil').value = "";
           document.getElementById('input-peso-anil').value = "";
+          document.getElementById('input-tipo-captura').value = "Anillamiento";
           document.getElementById('alerta-metal').style.display = 'none';
           document.getElementById('alerta-pvc').style.display = 'none';
           window.evaluarCondicionEnVivo();
@@ -1036,7 +911,7 @@
         console.error("Error al guardar anillamiento:", e);
         window.mostrarToast("Error al guardar en la nube", "error");
       }
-    }
+    };
 
     window.cargarParaEditar = function(docId) {
       const ave = window.anillamientos.find(a => a.docId === docId);
@@ -1064,14 +939,13 @@
 
       window.evaluarCondicionEnVivo();
 
-      document.getElementById('titulo-formulario').innerText = "✏️ Editando Anillamiento";
+      document.getElementById('titulo-formulario').innerText = "✏️ Editando Registro";
       let btnGuardar = document.getElementById('btn-guardar-anil');
       btnGuardar.innerText = "💾 Actualizar Registro";
       btnGuardar.className = "btn btn-primary flex-grow-1 fw-bold btn-sm py-2";
       document.getElementById('btn-cancelar-edicion').style.display = 'block';
-
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    };
 
     window.cancelarEdicion = function() {
       document.getElementById('input-edit-docid').value = "";
@@ -1088,14 +962,14 @@
       btnGuardar.innerText = "☁️ Guardar Captura";
       btnGuardar.className = "btn btn-success flex-grow-1 fw-bold btn-sm py-2";
       document.getElementById('btn-cancelar-edicion').style.display = 'none';
-    }
+    };
 
     window.abrirFichaAve = function(docId) {
       const ave = window.anillamientos.find(a => a.docId === docId);
       if (!ave) return window.mostrarToast("No se encontró el registro seleccionado", "error");
       localStorage.setItem("ave_ficha_actual", JSON.stringify(ave));
       window.location.href = "ficha_ave.html";
-    }
+    };
 
     function fechaAStamp(fStr) {
       if (!fStr) return 0;
@@ -1106,21 +980,16 @@
     }
 
     function compararAnilla(a, b) {
-      var ma = String(a.metal || "").trim();
-      var mb = String(b.metal || "").trim();
-      var sinA = (!ma || ma === "-");
-      var sinB = (!mb || mb === "-");
+      var ma = String(a.metal || "").trim(), mb = String(b.metal || "").trim();
+      var sinA = (!ma || ma === "-"), sinB = (!mb || mb === "-");
       if (sinA && sinB) return 0;
       if (sinA) return 1;
       if (sinB) return -1;
-
-      var pa = ma.match(/^([A-Za-z]*)[-_\s]*(\d+)$/);
-      var pb = mb.match(/^([A-Za-z]*)[-_\s]*(\d+)$/);
+      var pa = ma.match(/^([A-Za-z]*)[-_\s]*(\d+)$/), pb = mb.match(/^([A-Za-z]*)[-_\s]*(\d+)$/);
       if (pa && pb) {
         var prefCmp = pb[1].localeCompare(pa[1], 'es', { sensitivity: 'base' });
         if (prefCmp !== 0) return prefCmp;
-        var numA = parseInt(pa[2], 10);
-        var numB = parseInt(pb[2], 10);
+        var numA = parseInt(pa[2], 10), numB = parseInt(pb[2], 10);
         if (numA !== numB) return numB - numA;
       }
       return mb.localeCompare(ma, 'es', { numeric: true, sensitivity: 'base' });
@@ -1132,80 +1001,59 @@
         if (cmpAnilla !== 0) return cmpAnilla;
         var diffFecha = fechaAStamp(b.fecha) - fechaAStamp(a.fecha);
         if (diffFecha !== 0) return diffFecha;
-        var oa = (typeof a._ordenEntrada === "number") ? a._ordenEntrada : 0;
-        var ob = (typeof b._ordenEntrada === "number") ? b._ordenEntrada : 0;
-        return ob - oa;
+        return ((typeof b._ordenEntrada === "number") ? b._ordenEntrada : 0) - ((typeof a._ordenEntrada === "number") ? a._ordenEntrada : 0);
       });
     }
 
     window.borrarUltimoRegistro = async function() {
-      if (window.anillamientos.length === 0) return window.mostrarToast("No hay registros para borrar", "info");
-      
-      var datosOrdenados = ordenarCapturasFechaYAnilla(window.anillamientos);
-
-      var ultimo = datosOrdenados[0];
+      if (!window.anillamientos.length) return window.mostrarToast("No hay registros para borrar", "info");
+      var ultimo = ordenarCapturasFechaYAnilla(window.anillamientos)[0];
       if (!ultimo || !ultimo.docId) return window.mostrarToast("No se pudo identificar el último registro", "error");
 
-      var detalleBorrarUltHtml = `
-        <div class="modal-confirm-grid">
+      var confirmado = await abrirModalConfirmacion({
+        badge: "BORRAR ÚLTIMO REGISTRO",
+        titulo: `Borrar anilla ${ultimo.metal}`,
+        subtitulo: "Esta acción eliminará permanentemente el último registro ordenado de Firebase.",
+        htmlCuerpo: `<div class="modal-confirm-grid">
           <div><div class="modal-confirm-item-label">Anilla Metálica</div><div class="modal-confirm-item-val text-danger">${esc(ultimo.metal)}</div></div>
           <div><div class="modal-confirm-item-label">PVC / Marca</div><div class="modal-confirm-item-val">${esc(formatearPvcLimpio(ultimo.pvc))}</div></div>
           <div><div class="modal-confirm-item-label">Fecha</div><div class="modal-confirm-item-val">${esc(formatearFecha(ultimo.fecha))}</div></div>
           <div><div class="modal-confirm-item-label">Especie</div><div class="modal-confirm-item-val fst-italic">${esc(ultimo.especie || "-")}</div></div>
-        </div>
-      `;
-      var confirmadoBorrarUlt = await abrirModalConfirmacion({
-        badge: "BORRAR ÚLTIMO REGISTRO",
-        titulo: `Borrar anilla ${ultimo.metal}`,
-        subtitulo: "Esta acción eliminará permanentemente el último registro ordenado de Firebase.",
-        htmlCuerpo: detalleBorrarUltHtml,
+        </div>`,
         textoAceptar: "🗑️ Sí, borrar registro",
-        peligro: true,
-        textoFallback: `¿Estás seguro de borrar el registro con anilla metálica [${ultimo.metal}]?`
+        peligro: true
       });
-      if (confirmadoBorrarUlt) {
+      if (confirmado) {
         try {
           await deleteDoc(doc(db, "anillamientos", ultimo.docId));
           window.mostrarToast("Registro borrado con éxito", "success");
           await cargarDatosFirebase();
-        } catch (e) {
-          console.error("Error al borrar registro:", e);
-          window.mostrarToast("Error al borrar de la nube", "error");
-        }
+        } catch (e) { window.mostrarToast("Error al borrar de la nube", "error"); }
       }
-    }
+    };
 
     window.migrarCSVAFirebase = function(event) {
       var file = event.target.files[0];
       if (!file) return;
-
       var reader = new FileReader();
       reader.onload = async function(e) {
-        var texto = e.target.result;
-        var lineas = texto.split(/\r\n|\n/);
+        var lineas = e.target.result.split(/\r\n|\n/);
         if (lineas.length < 2) return window.mostrarToast("El archivo CSV no contiene datos", "error");
-
         var contador = 0;
         document.getElementById('tabla-registros-anil').innerHTML = '<tr><td colspan="15" class="text-center text-primary py-3"><b>Importando todos los registros a la nube... Por favor espera.</b></td></tr>';
-
         for (var i = 1; i < lineas.length; i++) {
           var l = lineas[i].trim();
           if (!l) continue;
-
           var cols = l.split(/;(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
-
           if (cols.length >= 19) {
-            var latVal = corregirLatitudJS(cols[18]);
-            var lngVal = parseFloat(String(cols[19] || 0).replace(',', '.')) || -0.1840;
-
-            var maxOrdenCsv = window.anillamientos.reduce((max, a) => {
-              var o = (typeof a._ordenEntrada === "number") ? a._ordenEntrada : 0;
-              return o > max ? o : max;
-            }, 0) + contador + 1;
-            var item = {
-              _ordenEntrada: maxOrdenCsv,
+            var tipoCapCsv = cols[2] || "Anillamiento";
+            var esRecCsv = tipoCapCsv.toLowerCase().includes("recaptura") || tipoCapCsv.toLowerCase().includes("control");
+            await addDoc(collection(db, "anillamientos"), {
+              _ordenEntrada: window.anillamientos.length + contador + 1,
               codigoNido: cols[1] || "-",
-              tipoCaptura: cols[2] || "Anillamiento",
+              tipoCaptura: tipoCapCsv,
+              tipoRegistro: esRecCsv ? "recaptura" : "anillamiento",
+              esRecaptura: esRecCsv,
               fecha: cols[3] || new Date().toISOString().slice(0,10),
               localidad: cols[4] || "Importado",
               metal: cols[5] || "-",
@@ -1213,18 +1061,11 @@
               especie: cols[7] || "Falco tinnunculus",
               edad: cols[8] || "3",
               sexo: cols[9] || "Desconocido",
-              ala: cols[10] || "-",
-              p8: cols[11] || "-",
-              cola: cols[12] || "-",
-              tarso: cols[13] || "-",
-              r5: cols[14] || "-",
-              peso: cols[15] || "-",
-              grasa: cols[16] || "-",
-              anillador: cols[17] || "Alberto de la Rosa",
-              lat: latVal,
-              lng: lngVal
-            };
-            await addDoc(collection(db, "anillamientos"), item);
+              ala: cols[10] || "-", p8: cols[11] || "-", cola: cols[12] || "-", tarso: cols[13] || "-", r5: cols[14] || "-",
+              peso: cols[15] || "-", grasa: cols[16] || "-", anillador: cols[17] || "Alberto de la Rosa",
+              lat: corregirLatitudJS(cols[18]),
+              lng: parseFloat(String(cols[19] || 0).replace(',', '.')) || -0.1840
+            });
             contador++;
           }
         }
@@ -1232,51 +1073,32 @@
         await cargarDatosFirebase();
       };
       reader.readAsText(file, "UTF-8");
-    }
+    };
 
     window.vaciarTodoAnilFirebase = async function() {
-      var totalCapturas = window.anillamientos.length;
-      var vaciarAnilHtml = `
-        <div class="modal-confirm-grid">
-          <div><div class="modal-confirm-item-label">Total Capturas</div><div class="modal-confirm-item-val text-danger">${totalCapturas}</div></div>
-          <div><div class="modal-confirm-item-label">Colección</div><div class="modal-confirm-item-val">anillamientos</div></div>
-        </div>
-        <div class="mt-2 p-2 rounded bg-danger bg-opacity-10 border border-danger border-opacity-25 small text-danger">
-          Se borrarán todos los registros de anillamiento y recaptura en Firebase Firestore. Exporta a Excel/CSV antes si necesitas copia de seguridad.
-        </div>
-      `;
-      var confirmadoVaciarAnil = await abrirModalConfirmacion({
+      var confirmado = await abrirModalConfirmacion({
         badge: "VACIADO TOTAL",
         titulo: "Vaciar todas las capturas en la nube",
         subtitulo: "Acción destructiva: se eliminarán todos los registros biométricos almacenados en Firebase.",
-        htmlCuerpo: vaciarAnilHtml,
+        htmlCuerpo: `<div class="modal-confirm-grid">
+          <div><div class="modal-confirm-item-label">Total Capturas</div><div class="modal-confirm-item-val text-danger">${window.anillamientos.length}</div></div>
+          <div><div class="modal-confirm-item-label">Colección</div><div class="modal-confirm-item-val">anillamientos</div></div>
+        </div>`,
         textoAceptar: "⚠️ Sí, vaciar todo",
-        peligro: true,
-        textoFallback: "¿Estás seguro de que quieres vaciar TODOS los registros de anillamiento de la nube de golpe?"
+        peligro: true
       });
-      if (confirmadoVaciarAnil) {
+      if (confirmado) {
         try {
-          document.getElementById('tabla-registros-anil').innerHTML = '<tr><td colspan="15" class="text-center text-danger py-3"><b>Vaciando toda la base de datos... Por favor espera.</b></td></tr>';
-          
           const querySnapshot = await getDocs(collection(db, "anillamientos"));
-          let promesasBorrado = [];
-          querySnapshot.forEach((docSnap) => {
-            promesasBorrado.push(deleteDoc(doc(db, "anillamientos", docSnap.id)));
-          });
-
-          await Promise.all(promesasBorrado);
+          await Promise.all(Array.from(querySnapshot.docs).map(d => deleteDoc(doc(db, "anillamientos", d.id))));
           window.anillamientos = [];
           localStorage.setItem("anillamiento_biometria_data", JSON.stringify([]));
           paginaActual = 1;
           renderizarTablaPaginada();
           window.mostrarToast("Nube vaciada por completo con éxito", "info");
-        } catch (e) {
-          console.error("Error al vaciar:", e);
-          window.mostrarToast("Hubo un error al vaciar la base de datos", "error");
-          cargarDatosFirebase();
-        }
+        } catch (e) { window.mostrarToast("Hubo un error al vaciar la base de datos", "error"); cargarDatosFirebase(); }
       }
-    }
+    };
 
     window.anillaResaltada = "";
     window.irAPaginaYResaltar = function(pag, anillaTxt) {
@@ -1284,60 +1106,48 @@
       window.anillaResaltada = String(anillaTxt || "").trim().toLowerCase();
       renderizarTablaPaginada();
     };
-
     window.cambiarPagina = function(direccion) {
       var totalPaginas = Math.ceil(window.anillamientos.length / registrosPorPagina) || 1;
-      paginaActual += direccion;
-      if (paginaActual < 1) paginaActual = 1;
-      if (paginaActual > totalPaginas) paginaActual = totalPaginas;
+      paginaActual = Math.min(totalPaginas, Math.max(1, paginaActual + direccion));
       renderizarTablaPaginada();
-    }
+    };
 
     function renderizarTablaPaginada() {
       var tbody = document.getElementById('tabla-registros-anil');
       var pagContainer = document.getElementById('paginacion-container');
-      if(!tbody) return;
+      if (!tbody) return;
 
-      if (window.anillamientos.length === 0) {
+      if (!window.anillamientos.length) {
         tbody.innerHTML = '<tr><td colspan="15" class="text-center text-muted py-3">No hay capturas en la nube. Pulsa "Importar CSV" para cargar tu archivo.</td></tr>';
-        if(pagContainer) pagContainer.style.setProperty('display', 'none', 'important');
+        pagContainer?.style.setProperty('display', 'none', 'important');
         return;
       }
 
       var listaFiltrada = obtenerListaFiltrada();
-      if (listaFiltrada.length === 0) {
+      if (!listaFiltrada.length) {
         tbody.innerHTML = '<tr><td colspan="15" class="text-center text-muted py-3">No hay capturas que coincidan con los filtros seleccionados.</td></tr>';
-        if(pagContainer) pagContainer.style.setProperty('display', 'none', 'important');
+        pagContainer?.style.setProperty('display', 'none', 'important');
         return;
       }
 
       var datosOrdenados = ordenarCapturasFechaYAnilla(listaFiltrada);
-
       var totalPaginas = Math.ceil(datosOrdenados.length / registrosPorPagina);
       if (paginaActual > totalPaginas) paginaActual = totalPaginas;
 
       var inicio = (paginaActual - 1) * registrosPorPagina;
-      var fin = inicio + registrosPorPagina;
-      var registrosPagina = datosOrdenados.slice(inicio, fin);
+      var registrosPagina = datosOrdenados.slice(inicio, inicio + registrosPorPagina);
 
       tbody.innerHTML = '';
       registrosPagina.forEach((r, idx) => {
         var numReal = datosOrdenados.length - (inicio + idx);
-        var edadCorta = r.edad || "-";
-        var edadTitle = r.edad === "1" ? "1 (Pullus)" : (r.edad === "3" ? "3 (1er año)" : (r.edad === "6" ? "6 (Adulto)" : `Edad ${r.edad}`));
         var nidoBadge = r.codigoNido && r.codigoNido !== "-" ? `<span class="badge bg-success" style="font-size:0.69rem; padding:3px 5px;">${esc(r.codigoNido)}</span>` : '<span class="text-muted">-</span>';
-        
         var pvcLimpio = formatearPvcLimpio(r.pvc);
         var pvcBadge = pvcLimpio !== "-" ? `<span class="badge badge-pvc">${esc(pvcLimpio)}</span>` : '<span class="text-muted">-</span>';
-        var especieAbreviada = formatearEspecieAbreviada(r.especie);
         var cond = window.calcularCondicionRegistro(r);
 
         var tipoCap = String(r.tipoCaptura || "").toLowerCase();
-        var esRecaptura = tipoCap.includes("recaptura") || tipoCap.includes("control") || tipoCap === "r" || tipoCap === "c";
-        var esResaltada = window.anillaResaltada && (
-          String(r.metal || '').trim().toLowerCase() === window.anillaResaltada ||
-          formatearPvcLimpio(r.pvc).toLowerCase() === window.anillaResaltada
-        );
+        var esRecaptura = Boolean(r.esRecaptura) || tipoCap.includes("recaptura") || tipoCap.includes("control") || tipoCap === "r" || tipoCap === "c";
+        var esResaltada = window.anillaResaltada && (String(r.metal || '').trim().toLowerCase() === window.anillaResaltada || pvcLimpio.toLowerCase() === window.anillaResaltada);
         var claseFila = (esRecaptura ? "fila-recaptura " : "") + (esResaltada ? "table-info border border-primary" : "");
         var badgeRec = esRecaptura ? `<span class="badge-recaptura" title="Recaptura / Control">REC</span>` : "";
 
@@ -1347,8 +1157,8 @@
           <td>${formatearFecha(r.fecha)}</td>
           <td><span class="badge badge-metal">${esc(r.metal)}</span></td>
           <td>${pvcBadge}</td>
-          <td>${esc(especieAbreviada)}</td>
-          <td><span class="badge bg-secondary" style="font-size:0.69rem; padding:3px 5px;" title="${esc(edadTitle)}">${esc(edadCorta)}</span></td>
+          <td>${esc(formatearEspecieAbreviada(r.especie))}</td>
+          <td><span class="badge bg-secondary" style="font-size:0.69rem; padding:3px 5px;">${esc(r.edad || "-")}</span></td>
           <td class="num-col">${r.ala}</td><td class="num-col">${r.p8}</td><td class="num-col">${r.cola}</td><td class="num-col">${r.tarso}</td><td class="num-col">${r.r5}</td><td class="num-col fw-semibold">${r.peso}</td>
           <td><span class="badge badge-cond ${cond.badge}" title="${esc(cond.detalle)}">${esc(cond.corta)}</span></td>
           <td class="text-center">
@@ -1372,9 +1182,11 @@
       if (!window.anillamientos.length) return window.mostrarToast("No hay datos para exportar", "info");
       var h = "ID;CodigoNido;TipoCaptura;Fecha;Lugar;Metal;PVC;Especie;Edad;Sexo;Ala;P8;Cola;Tarso;R5;Peso;Grasa;Anillador;Lat;Lng\n";
       var r = window.anillamientos.map((a, i) => `${i+1};"${a.codigoNido || '-'}";"${a.tipoCaptura || 'Anillamiento'}";"${a.fecha}";"${a.localidad}";"${a.metal}";"${formatearPvcLimpio(a.pvc)}";"${a.especie}";"${a.edad}";"${a.sexo}";${a.ala};${a.p8};${a.cola};${a.tarso};"${a.r5}";${a.peso};"${a.grasa}";"${a.anillador}";${a.lat};${a.lng}`).join("\n");
-      var link = document.createElement("a"); link.href = URL.createObjectURL(new Blob(["\uFEFF" + h + r], { type: 'text/csv;charset=utf-8;' }));
-      link.download = "anillamiento_biometria.csv"; link.click();
-    }
+      var link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob(["\uFEFF" + h + r], { type: 'text/csv;charset=utf-8;' }));
+      link.download = "anillamiento_biometria.csv";
+      link.click();
+    };
 
     window.onload = function() {
       comprobarPresetNidada();
@@ -1383,3 +1195,4 @@
   </script>
 </body>
 </html>
+```[cite: 15]
